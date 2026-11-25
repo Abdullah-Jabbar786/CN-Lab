@@ -235,4 +235,38 @@ Router2(config-router)# network 192.168.59.0 mask 255.255.255.0
 
 **Drill B, BGP.** RA (AS 100) has LAN 172.16.5.0/24. RB (AS 200) is transit. RC (AS 300) has LAN 172.16.9.64/26. RA to RB is 192.168.1.0/30 (RA .1, RB .2). RB to RC is 192.168.1.4/30 (RB .5, RC .6). Write the BGP commands for all three routers.
 
-(Answer key to be added after attempting.)
+---
+
+### Answer key
+ 
+**Drill A**
+ 
+```
+R1(config)# router ospf 1
+R1(config-router)# network 172.16.0.0 0.0.0.3 area 0
+R1(config-router)# network 10.20.0.0 0.0.3.255 area 0
+ 
+R2(config)# router ospf 1
+R2(config-router)# network 172.16.0.0 0.0.0.3 area 0
+R2(config-router)# network 10.30.0.0 0.0.0.15 area 0
+```
+ 
+Each router needs a `network` line for **every connected network**, including the shared link. Process ID may differ between routers (R2 using 2 is also fine).
+ 
+**Drill B**
+ 
+```
+RA(config)# router bgp 100
+RA(config-router)# neighbor 192.168.1.2 remote-as 200
+RA(config-router)# network 172.16.5.0 mask 255.255.255.0
+ 
+RB(config)# router bgp 200
+RB(config-router)# neighbor 192.168.1.1 remote-as 100
+RB(config-router)# neighbor 192.168.1.6 remote-as 300
+ 
+RC(config)# router bgp 300
+RC(config-router)# neighbor 192.168.1.5 remote-as 200
+RC(config-router)# network 172.16.9.64 mask 255.255.255.192
+```
+ 
+RB is transit, so no `network` line.
