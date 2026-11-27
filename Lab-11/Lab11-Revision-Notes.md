@@ -1,6 +1,5 @@
 # Lab 11 Revision: Wireless, SSH, Email/DNS/CNAME, HTTP/HTTPS, NAT
 
-Implementation first. Theory only where it changes what you type.
 
 ---
 
@@ -10,7 +9,6 @@ Implementation first. Theory only where it changes what you type.
 2. Cable correctly (router to router crossover, everything else straight-through, switch to wireless router on **Ethernet 1-4**).
 3. Give every device an address (static is fine and safest).
 4. Ping everything **before** configuring services or NAT.
-5. Configure one feature at a time, test it, screenshot it.
 
 ---
 
