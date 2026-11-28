@@ -1,9 +1,5 @@
 # Lab 9 Revision: Subnetting, Static and Default Routes, RIP
 
-Implementation first. Theory only where it changes what you type or calculate.
-Built from the Lab 9 manual (no task sheet was shared, so add your own slips in section 8).
-
----
 
 ## 0. The 6-step attack plan (any Lab 9 style task)
 
